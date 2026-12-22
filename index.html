@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessie Hart | Electrical Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Jessie Hart — B.S. Electrical Engineering student at UNC Charlotte focusing on Power & Energy Systems, Optics & Hardware, and Experimental Instrumentation." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (clean UI) & JetBrains Mono (technical tags/badges) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle grid background for the hero header to evoke engineering schematics */
+    .hero-grid {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Smooth fade-in animation when filtering project cards */
+    @keyframes cardFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-animate {
+      animation: cardFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- =====================================================================
+       NAVIGATION BAR
+       Sticky top bar with smooth-scroll links
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="text-white font-semibold tracking-tight text-lg flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+        <span>Jessie Hart</span>
+        <span class="hidden sm:inline font-mono text-xs text-slate-400 font-normal ml-1">// EE Portfolio</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#background" class="hover:text-white transition-colors">Experience &amp; Background</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-3 space-y-2 text-sm font-medium text-slate-300">
+      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">Projects</a>
+      <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">Skills</a>
+      <a href="#background" class="block py-2 px-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">Experience &amp; Background</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-800 hover:text-white transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       1. HERO SECTION
+       Clean engineering header with tagline, intro, academic snapshot & links
+  ====================================================================== -->
+  <section id="top" class="hero-grid text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 md:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-sky-300 font-mono text-xs mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          UNC Charlotte · B.S. Electrical Engineering (Expected May 2028)
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
+          Jessie Hart
+        </h1>
+
+        <p class="mt-3 text-lg sm:text-xl font-medium text-sky-300">
+          Power &amp; Energy Systems &middot; Optics &amp; Hardware &middot; Instrumentation
+        </p>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          Electrical Engineering junior at UNC Charlotte (<span class="text-white font-medium">GPA 3.69</span>, <span class="text-white font-medium">Major GPA 3.75</span>) with hands-on laboratory experience at Omterra (formerly Siemens Energy). Passionate about clean energy systems, experimental instrumentation, and solving real hardware problems from schematic to bench verification.
+        </p>
+
+        <!-- Contact Bar -->
+        <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/70 border border-slate-700 text-slate-200">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Charlotte, NC
+          </span>
+
+          <a href="tel:7047245016" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/70 border border-slate-700 text-slate-200 hover:border-sky-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            704-724-5016
+          </a>
+
+          <a href="mailto:jhart34@charlotte.edu" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 text-slate-950 font-semibold hover:bg-sky-400 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            jhart34@charlotte.edu
+          </a>
+
+          <!-- PLACEHOLDER LINKS: Replace href="#" with your real LinkedIn and GitHub URLs -->
+          <a href="#" target="_blank" rel="noopener noreferrer" title="Replace with your LinkedIn URL" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/70 border border-slate-700 text-slate-300 hover:border-sky-400 hover:text-white transition-colors font-mono text-xs">
+            LinkedIn [Add Link]
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" title="Replace with your GitHub URL" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800/70 border border-slate-700 text-slate-300 hover:border-sky-400 hover:text-white transition-colors font-mono text-xs">
+            GitHub [Add Link]
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. TECHNICAL PROJECTS SECTION
+       Filterable grid of hardware, optics, sensors, and simulation projects
+  ====================================================================== -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-700 font-semibold mb-1">01 // Engineering Work</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Technical Projects</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
+          Selected independent builds, laboratory instrumentation work, and computational analysis.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-slate-900 text-white border border-slate-900">
+          All (4)
+        </button>
+        <button data-filter="hardware-optics" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-slate-700 border border-slate-200 hover:border-slate-400">
+          Hardware &amp; Optics
+        </button>
+        <button data-filter="power-sensors" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-slate-700 border border-slate-200 hover:border-slate-400">
+          Power &amp; Sensors
+        </button>
+        <button data-filter="simulation-data" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-slate-700 border border-slate-200 hover:border-slate-400">
+          Simulation &amp; Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+      <!-- PROJECT CARD 1: TIA Photometer -->
+      <article data-category="hardware-optics" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <!-- Header -->
+        <div class="p-6 pb-4">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class="font-mono text-xs text-slate-500">Independent Project &middot; Winter 2026</span>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              In Progress
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Photovoltaic-Mode Transimpedance Amplifier (TIA) Photometer</h3>
+        </div>
+
+        <!-- Visual Placeholder Area
+             TO ADD REAL IMAGES: Replace the placeholder <div> below with:
+             <img src="images/tia-photometer.jpg" alt="TIA Photometer schematic and breadboard" class="w-full h-52 object-cover" />
+        -->
+        <div class="mx-6 mb-4 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 p-5 flex flex-col items-center justify-center text-center min-h-[170px]">
+          <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <p class="font-mono text-xs text-slate-500 font-medium">Visual Placeholder: LTspice Schematic &amp; Breadboard Photo</p>
+          <p class="text-xs text-slate-400 mt-1">Drop in <span class="font-mono">images/tia-schematic.png</span> or breadboard progress shot here</p>
+        </div>
+
+        <!-- Content -->
+        <div class="px-6 pb-6 space-y-3.5 text-sm text-slate-700 leading-relaxed flex-1 flex flex-col">
+          <p>
+            <strong class="text-slate-900">Goal:</strong> Independently designing a low-noise photodiode readout circuit in photovoltaic mode to measure optical intensity and explore optoelectronic signal conditioning.
+          </p>
+          <p>
+            <strong class="text-slate-900">Current Status:</strong> Selecting op-amp components, calculating feedback resistance/capacitance for stability, and preparing breadboard prototyping and bench verification protocols.
+          </p>
+
+          <!-- Tool Tags -->
+          <div class="pt-3 mt-auto flex flex-wrap gap-1.5 border-t border-slate-100">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Op-Amps</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Photodiodes</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">LTspice</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Breadboard Prototyping</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Oscilloscope</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 2: MESA Stellar Modeling -->
+      <article data-category="simulation-data" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="p-6 pb-4">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class="font-mono text-xs text-slate-500">Astrophysics Coursework &middot; Fall 2026</span>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Completed
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Stellar Modeling &amp; Data Analysis</h3>
+        </div>
+
+        <!-- Visual Placeholder Area
+             TO ADD REAL PLOT: Replace the placeholder <div> below with:
+             <img src="images/mesa-radius-plot.png" alt="MESA Radius vs Time plot comparing two different mass stars" class="w-full h-52 object-contain bg-white" />
+        -->
+        <div class="mx-6 mb-4 rounded-lg border-2 border-dashed border-sky-200 bg-sky-50/50 p-5 flex flex-col items-center justify-center text-center min-h-[170px]">
+          <svg class="w-8 h-8 text-sky-500 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+          <p class="font-mono text-xs text-sky-800 font-medium">Visual Placeholder: MESA Radius vs. Time / Phase Diagram</p>
+          <p class="text-xs text-slate-500 mt-1">Drop in <span class="font-mono">images/mesa-plot.png</span> showing the two-star comparison</p>
+        </div>
+
+        <!-- Highlighted Narrative Content -->
+        <div class="px-6 pb-6 space-y-2.5 text-sm text-slate-700 leading-relaxed flex-1 flex flex-col">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-sky-700 font-semibold">Key Discovery: Main-Sequence Mass Loss</p>
+          <ul class="space-y-2">
+            <li><strong class="text-slate-900">The Surprise:</strong> Comparing two stars of different initial masses, the lower-mass model unexpectedly ended up with a much larger radius.</li>
+            <li><strong class="text-slate-900">The Investigation:</strong> Exported and audited the raw simulation output in Excel and Python to track mass, luminosity, and radius over time.</li>
+            <li><strong class="text-slate-900">The Finding:</strong> Discovered that the higher-mass star was shedding significant mass throughout its main-sequence lifetime, directly altering its final radius compared to the lower-mass model.</li>
+          </ul>
+
+          <div class="pt-3 mt-auto flex flex-wrap gap-1.5 border-t border-slate-100">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">MESA</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Python</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Excel</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Data Visualization</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 3: BJT & MOSFET Amplifier Circuit Design -->
+      <article data-category="hardware-optics" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="p-6 pb-4">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class="font-mono text-xs text-slate-500">Electronics Coursework &middot; Fall 2026</span>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Completed
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">BJT &amp; MOSFET Amplifier Circuit Design</h3>
+        </div>
+
+        <!-- Visual Placeholder Area
+             TO ADD REAL IMAGES: Replace with a 2-column grid of your LTspice simulation and oscilloscope capture.
+        -->
+        <div class="mx-6 mb-4 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 p-5 flex flex-col items-center justify-center text-center min-h-[170px]">
+          <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h2.5l2-5 4 10 2.5-7 1.5 2h4" />
+          </svg>
+          <p class="font-mono text-xs text-slate-500 font-medium">Visual Placeholder: LTspice Sim &amp; Oscilloscope Trace</p>
+          <p class="text-xs text-slate-400 mt-1">Side-by-side <span class="font-mono">images/bjt-sim.png</span> and bench test capture</p>
+        </div>
+
+        <div class="px-6 pb-6 space-y-3.5 text-sm text-slate-700 leading-relaxed flex-1 flex flex-col">
+          <p>
+            <strong class="text-slate-900">Goal:</strong> Designed, simulated, and bench-tested discrete BJT and MOSFET amplifier circuits to meet specified gain, biasing, and operating parameters.
+          </p>
+          <p>
+            <strong class="text-slate-900">Result:</strong> Validated theoretical calculations and LTspice simulations against empirical hardware measurements on the lab bench.
+          </p>
+
+          <div class="pt-3 mt-auto flex flex-wrap gap-1.5 border-t border-slate-100">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">BJT</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">MOSFET</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">LTspice</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Oscilloscope</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Multimeter</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">DC Power Supplies</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 4: Hydrogen Test Temperature Sensor System -->
+      <article data-category="power-sensors" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="p-6 pb-4">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class="font-mono text-xs text-slate-500">Omterra Internship &middot; May 2026 – Jan 2027</span>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              In Progress
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Hydrogen Test Temperature Sensor System</h3>
+        </div>
+
+        <!-- Visual Placeholder Area (with NDA Reminder) -->
+        <div class="mx-6 mb-4 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 p-5 flex flex-col items-center justify-center text-center min-h-[170px]">
+          <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <p class="font-mono text-xs text-slate-600 font-medium">High-Level Public Summary</p>
+          <p class="text-xs text-slate-400 mt-1 max-w-xs">Confirm employer / NDA approval before uploading any lab photos, schematics, or internal test data.</p>
+        </div>
+
+        <div class="px-6 pb-6 space-y-3.5 text-sm text-slate-700 leading-relaxed flex-1 flex flex-col">
+          <p>
+            <strong class="text-slate-900">Goal:</strong> Designing and integrating a temperature sensor system for hydrogen testing applications, including experimental instrumentation setup and data collection.
+          </p>
+          <p>
+            <strong class="text-slate-900">Context:</strong> Developed as part of my Materials Engineering Laboratory Internship at Omterra (formerly Siemens Energy) in Charlotte, NC.
+          </p>
+
+          <div class="pt-3 mt-auto flex flex-wrap gap-1.5 border-t border-slate-100">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Sensors &amp; Instrumentation</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Data Acquisition</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">Hydrogen Test Environments</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. TECHNICAL & LAB SKILLS SECTION
+  ====================================================================== -->
+  <section id="skills" class="bg-white border-y border-slate-200 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-700 font-semibold mb-1">02 // Capabilities</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Technical &amp; Lab Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Hardware & Lab Equipment -->
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-6">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+            Hardware &amp; Lab Equipment
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Analog Circuit Design</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Op-Amps</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">BJT / MOSFET</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Sensors &amp; Instrumentation</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Oscilloscopes</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Multimeters</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">DC Power Supplies</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Prototyping &amp; 3D Printing</span>
+          </div>
+        </div>
+
+        <!-- Software & Computation -->
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-6">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+            Software &amp; Computation
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">MESA</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">MATLAB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">C++</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">LTspice</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">Autodesk Fusion</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 font-medium">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. EXPERIENCE & BACKGROUND SNAPSHOT
+  ====================================================================== -->
+  <section id="background" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="mb-10">
+      <p class="font-mono text-xs uppercase tracking-wider text-sky-700 font-semibold mb-1">03 // Experience &amp; Story</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Experience &amp; Background</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8">
+      <!-- Omterra Internship Highlight -->
+      <div class="lg:col-span-3 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Materials Engineering Laboratory Intern</h3>
+          <span class="font-mono text-xs text-slate-500">May 2026 – Jan 2027</span>
+        </div>
+        <p class="text-sm font-medium text-sky-700 mb-4">Omterra (formerly Siemens Energy) &middot; Charlotte, NC</p>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc list-inside">
+          <li>Designing and integrating a temperature sensor system for hydrogen testing applications, including experimental instrumentation setup and data collection.</li>
+          <li>Evaluating and testing materials used in turbine generators to verify component performance, reliability, and efficiency under laboratory protocols.</li>
+          <li>Collaborating with senior engineers to execute experimental workflows, document test results, and support ongoing R&amp;D benchmarks.</li>
+        </ul>
+      </div>
+
+      <!-- Music, Teaching & Wildlife Background -->
+      <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Beyond the Lab</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Before pivoting to Electrical Engineering, I earned a <strong>B.A. in Violin Performance</strong> from UNC Asheville (2012) and built a career as a private violin instructor and orchestral musician in Charlotte.
+          </p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Years of teaching, orchestral leadership, and volunteering as a <strong>wildlife rehabilitator</strong> shaped the curiosity, discipline, and commitment to environmental balance that now drive my work in clean energy and sustainable engineering.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2 font-mono text-[11px] text-slate-500">
+          <span class="px-2 py-0.5 rounded bg-slate-100">UNC Asheville &rsquo;12</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100">Violinist &amp; Instructor</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100">Wildlife Rehab Volunteer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FOOTER / CONTACT
+  ====================================================================== -->
+  <footer id="contact" class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl font-bold text-white">Let&rsquo;s Connect</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Seeking Summer 2027 engineering internships in Charlotte, NC (Power &amp; Energy, Optics/Hardware, &amp; Instrumentation).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-sm">
+          <a href="mailto:jhart34@charlotte.edu" class="px-4 py-2.5 rounded-lg bg-sky-500 text-slate-950 font-semibold hover:bg-sky-400 transition-colors">
+            jhart34@charlotte.edu
+          </a>
+          <a href="tel:7047245016" class="px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white hover:border-sky-400 transition-colors">
+            704-724-5016
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 Jessie Hart. All rights reserved.</p>
+        <p class="font-mono">Charlotte, NC &middot; Single-file HTML ready for GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: Project Filtering & Mobile Menu Toggle
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Mobile menu toggle ---
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconPath = document.getElementById('menu-icon-path');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuIconPath.setAttribute(
+            'd',
+            isHidden ? 'M4 6h16M4 12h16M4 18h16' : 'M6 18L18 6M6 6l12 12'
+          );
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+          });
+        });
+      }
+
+      // --- Project category filter ---
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.getAttribute('data-filter');
+
+          // Update active button styling
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+            btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+          });
+          button.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+          button.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+
+          // Show / hide matching cards
+          projectCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+              // Retrigger subtle fade-in
+              card.classList.remove('card-animate');
+              void card.offsetWidth;
+              card.classList.add('card-animate');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
